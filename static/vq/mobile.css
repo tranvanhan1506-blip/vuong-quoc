@@ -1,0 +1,62 @@
+/* GIAO DIỆN ĐIỆN THOẠI / MÁY TÍNH BẢNG (2026-11-24) - chỉ khi html.touch-ui (gắn trong _ui.html mobile_head; ?touch để thử trên máy tính)
+   - bỏ thanh tiêu đề trang + thanh tác vụ (link sang map cũ) + dòng hướng dẫn chuột -> bản đồ chiếm cả màn
+   - màn thấp (điện thoại nằm ngang, cao < 560 px): thu nhỏ khung lệnh RTS, thanh tài nguyên, ô tu vi, nhiệm vụ, nút (zoom: vị trí top / left cũng nhân theo zoom)
+   - nút "Phím" (bảng phím bàn phím) ẩn trên máy cảm ứng */
+html.touch-ui { --taskbar-h: 0px; }
+html.touch-ui body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+html.touch-ui .topbar, html.touch-ui .taskbar, html.touch-ui .town-hint, html.touch-ui .m-kbtn { display: none !important; }
+html.touch-ui #stage { inset: 0 !important; bottom: 0 !important; }
+
+@media (max-height: 560px) {
+  html.touch-ui .rts-hud { zoom: .6; left: 8px; right: 8px; bottom: 6px; }
+  html.touch-ui .res-bar { zoom: .68; top: 8px !important; left: 8px !important; }
+  html.touch-ui .m-realm { zoom: .7; top: 74px !important; left: 11px !important; }
+  html.touch-ui .m-qbtn { zoom: .75; }
+  html.touch-ui .m-qbox { zoom: .68; max-height: 40vh !important; }
+  html.touch-ui .m-mapbtn { zoom: .8; }
+  html.touch-ui #gfx-btn { zoom: .8; }
+}
+
+/* bảng nhiệm vụ: ẩn sẵn, bấm nút Nhiệm vụ mới hiện (touch.js gắn html.qopen) */
+html.touch-ui:not(.qopen) .m-qbox { display: none !important; }
+/* nút Nhập vai: gọn giữa trên */
+html.touch-ui .m-rpgbtn { width: auto !important; right: auto !important; }
+/* góc nhập vai (touch.js gắn html.tc-hero): bỏ khung lệnh RTS, ô tu vi, nút RTS -> chỗ cho cần gạt + nút chiêu */
+html.touch-ui.tc-hero .rts-hud, html.touch-ui.tc-hero .m-realm, html.touch-ui.tc-hero .m-qbtn, html.touch-ui.tc-hero .m-qbox, html.touch-ui.tc-hero .m-mapbtn { display: none !important; }
+@media (max-height: 560px) {
+  html.touch-ui .m-rpgbtn { zoom: .8; }
+}
+/* góc nhập vai cảm ứng: bỏ nút lưu ván, cài đặt, toàn màn hình (touch.js có ⛶), nút RTS bỏ chọn */
+html.touch-ui.tc-hero .m-runbtn, html.touch-ui.tc-hero .m-runmenu, html.touch-ui.tc-hero #gfx-btn, html.touch-ui.tc-hero .m-fsbtn, html.touch-ui.tc-hero .m-rtsbar { display: none !important; }
+@media (max-height: 560px) {
+  html.touch-ui .m-runbtn, html.touch-ui .m-fsbtn { zoom: .72; }
+}
+
+/* ---------- MÀN NGANG (2026-11-25): cầm dọc -> che màn, nhắc xoay ngang (chạm = bật toàn màn hình + khoá ngang, _ui.html mobile_head) ---------- */
+@media (orientation: portrait) {
+  html.touch-ui body::after {
+    content: "📱↻\A Xoay ngang điện thoại để chơi\A\A (chạm màn hình để bật toàn màn hình)";
+    white-space: pre; position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: center; justify-content: center; text-align: center;
+    background: radial-gradient(#2a1c40, #08040e); color: #f1e6ff; font: 700 20px/1.5 sans-serif; pointer-events: auto;
+  }
+}
+
+/* ---------- BẢN ĐIỆN THOẠI (html.mobile-rpg, mobilemode.js): chỉ nhập vai ----------
+   bỏ: thanh tài nguyên, khung lệnh RTS, nút Nhập vai / đổi tướng cũ, ô tu vi, bảng nhiệm vụ cũ (touch.js có khung riêng)
+   giữ: bản đồ nhỏ (góc trái trên) · nút cũ (cài đặt, lưu ván, âm thanh, toàn màn hình) gom vào cột ⚙ (html.mmenu) */
+html.mobile-rpg .res-bar, html.mobile-rpg .m-rpgbtn, html.mobile-rpg .m-swapbtn, html.mobile-rpg .m-realm, html.mobile-rpg .m-qbtn, html.mobile-rpg .m-qbox,
+html.mobile-rpg .m-rtsbar, html.mobile-rpg .bigmap-btn, html.mobile-rpg .hud-info, html.mobile-rpg .hud-cmds { display: none !important; }
+html.mobile-rpg .rts-hud, html.touch-ui.mobile-rpg.tc-hero .rts-hud { display: block !important; position: static !important; zoom: 1 !important; padding: 0 !important; margin: 0 !important; background: none !important; box-shadow: none !important; border: 0 !important; pointer-events: none; }
+html.mobile-rpg .hud-mini { position: fixed !important; left: calc(8px + env(safe-area-inset-left)); top: calc(8px + env(safe-area-inset-top)); width: 92px !important; height: 92px !important; z-index: 33; border-radius: 50% !important; border-width: 2px !important; pointer-events: none; opacity: .92; }
+@media (min-height: 480px) { html.mobile-rpg .hud-mini { width: 120px !important; height: 120px !important; } }
+/* cột nút ⚙: ẩn sẵn, bấm ⚙ (touch.js) mới hiện dọc mép phải dưới hàng nút trên */
+html.mobile-rpg:not(.mmenu) #gfx-btn, html.mobile-rpg:not(.mmenu) .m-runbtn, html.mobile-rpg:not(.mmenu) .m-runmenu, html.mobile-rpg:not(.mmenu) .m-mapbtn, html.mobile-rpg:not(.mmenu) .m-fsbtn { display: none !important; }
+html.mobile-rpg.mmenu #gfx-btn, html.mobile-rpg.mmenu .m-runbtn, html.mobile-rpg.mmenu .m-mapbtn, html.mobile-rpg.mmenu .m-fsbtn { display: block !important; zoom: .85; right: 10px !important; left: auto !important; width: auto !important; z-index: 125 !important; }
+html.mobile-rpg.mmenu #gfx-btn { top: 64px !important; }
+html.mobile-rpg.mmenu .m-runbtn { top: 104px !important; }
+html.mobile-rpg.mmenu .m-mapbtn { top: 144px !important; }
+html.mobile-rpg.mmenu .m-fsbtn { top: 190px !important; }
+html.mobile-rpg.mmenu .m-runmenu { right: 120px !important; top: 104px !important; z-index: 126 !important; }
+/* thông báo: nhỏ, dưới mũi tên chỉ đường */
+html.touch-ui .rts-toast { top: 88px; z-index: 36; }
+html.touch-ui .rts-toast p { font-size: 12px; padding: 4px 10px; }

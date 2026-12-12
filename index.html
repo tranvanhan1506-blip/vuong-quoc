@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thế giới rồng (mới)</title>
+  <link rel="stylesheet" href="static/animations.css">
+  <link rel="stylesheet" href="static/vehicles.css">
+  <link rel="stylesheet" href="static/style.css">
+  <link rel="stylesheet" href="static/ui.css">
+  
+  <script>window.VQ_OFFLINE = true; window.VQ_PHONE = true; document.documentElement.classList.add("touch-ui", "mobile-rpg");</script>
+<script type="importmap">{"imports": {"three": "./static/vendor/three/build/three.module.min.js", "three/addons/": "./static/vendor/three/examples/jsm/", "static/": "./static/"}}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<script>try{var t=localStorage.getItem("touch-ui"),q=location.search+location.hash;if(/[?&#](touch|mobile)\b/.test(q)||location.pathname.indexOf("index.html")===0||t==="1"||(t!=="0"&&matchMedia("(pointer: coarse)").matches)){document.documentElement.classList.add("touch-ui");
+/* chạm màn hình (thao tác thật của người dùng) -> bật toàn màn hình + khoá ngang (Chrome Android; iPhone chỉ nhắc xoay) */
+var fs=function(){var d=document.documentElement;if(document.fullscreenElement||!d.requestFullscreen)return;d.requestFullscreen({navigationUI:"hide"}).then(function(){if(screen.orientation&&screen.orientation.lock)return screen.orientation.lock("landscape")}).catch(function(){})};
+if(matchMedia("(pointer: coarse)").matches)document.addEventListener("touchend",fs,{passive:true})}}catch(e){}</script>
+<link rel="stylesheet" href="static/vq/mobile.css">
+  <link rel="stylesheet" href="static/town.css">
+  <link rel="stylesheet" href="static/vq/realm.css">
+  <script type="module" src="static/vq/game.js"></script>
+
+<meta name="theme-color" content="#0b0809"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js"));</script>
+</head>
+<body class="town realm">
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position: absolute">
+  <defs>
+    
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".35"/>
+      <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".28"/>
+    </linearGradient>
+    <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8f9fa"/>
+      <stop offset=".5" stop-color="#ced4da"/>
+      <stop offset="1" stop-color="#868e96"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e0fbfc"/>
+      <stop offset="1" stop-color="#90e0ef"/>
+    </linearGradient>
+    <radialGradient id="rim" cx=".4" cy=".35" r=".7">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".6" stop-color="#ced4da"/>
+      <stop offset="1" stop-color="#868e96"/>
+    </radialGradient>
+  </defs>
+</svg>
+  
+<div id="stage"></div>
+<p id="loading" style="position:fixed;inset:0;margin:0;display:grid;place-items:center;z-index:100;background:#0b0809;color:#b9aea6;font:16px Segoe UI, sans-serif">Đang mở Vương quốc…</p>
+
+<p class="town-hint"><b>Chuột trái</b>: chọn quân (kéo khung để chọn nhiều) · <b>chuột phải</b>: đi tới / chặt gỗ / đục đá / đào vàng · bấm bản đồ nhỏ để tới nơi đó · vùng tối là chỗ chưa khám phá · <b>lăn chuột</b>: gần / xa · <b>chuột giữa</b> / <b>chuột sát mép</b>: di chuyển · <b>Alt + kéo chuột</b> / phím <b>, .</b>: xoay (kéo lên xuống / <b>PageUp PageDown</b>: ngẩng nhìn trời, <b>Home</b>: về như cũ) · <b>M</b> / 🗺: bản đồ lớn · <b>F3</b>: FPS</p>
+<div id="res" class="res-bar"></div>
+<div id="hud" class="rts-hud">
+  <canvas id="minimap" class="hud-mini" width="200" height="200" title="Bản đồ nhỏ: chuột trái để tới nơi đó, chuột phải để quân đi tới"></canvas>
+  <div class="hud-info" data-role="info"></div>
+  <div class="hud-cmds" data-role="cmds"></div>
+</div>
+
+
+<noscript><p class="town-hint">Trang này cần bật JavaScript để hiện bản đồ 3D.</p></noscript>
+
+</body>
+</html>

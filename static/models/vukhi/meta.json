@@ -1,0 +1,27 @@
+{
+ "ice": {
+  "tris": 1512,
+  "hilt": 0.333,
+  "width": 0.151
+ },
+ "dwarven": {
+  "tris": 1878,
+  "hilt": 0.263,
+  "width": 0.204
+ },
+ "katana": {
+  "tris": 802,
+  "hilt": 0.333,
+  "width": 0.096
+ },
+ "k28": {
+  "tris": 884,
+  "hilt": 0.333,
+  "width": 0.149
+ },
+ "khopesh": {
+  "tris": 7845,
+  "hilt": 0.2,
+  "width": 0.187
+ }
+}
