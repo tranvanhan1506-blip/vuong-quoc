@@ -213,7 +213,7 @@ export async function chooseRun({ force = false } = {}) {
               <button class="rp-icon" data-ren="${r.id}" title="Đổi tên ván" aria-label="Đổi tên ván">✎</button>
               <button class="rp-icon del" data-del="${r.id}" title="Xoá ván" aria-label="Xoá ván">🗑</button></div></div>`;
         }).join("") || '<div class="rp-empty">Chưa có ván nào — bắt đầu một ván mới để vào Vương quốc.</div>'}</div>
-        <div class="rp-foot"><span class="rp-count">${runs.length}/10 ván${full ? " · đã đủ, xoá bớt 1 ván để tạo mới" : ""}${OFFLINE ? ' · <a href="credits.html" style="color:#b9a3e8">© Ghi công</a>' : ""}</span>
+        <div class="rp-foot"><span class="rp-count">${runs.length}/10 ván${full ? " · đã đủ, xoá bớt 1 ván để tạo mới" : ""}${OFFLINE ? ' · <a href="credits.html" style="color:#b9a3e8">© Ghi công</a>' : ""}${window.VQ_APK_URL && /Android/i.test(navigator.userAgent) ? ` · <a href="${window.VQ_APK_URL}" style="color:#ffcf6a;font-weight:700">📥 Tải APK</a>` : ""}</span>
           <button class="rp-new" data-new ${full ? "disabled" : ""}>＋ Ván mới</button></div>`;
     };
     draw();
